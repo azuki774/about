@@ -18,8 +18,14 @@ bun run dev
 
 ### パラパラ動画ページの開発
 
-`/paravi/` は YouTube の「あずぱら」プレイリストへのリンクを表示します。
-プレイリスト ID は `src/pages/paravi/index.astro` の `PARAVI_PLAYLIST_ID` で定義しているので、差し替えれば別のプレイリストへ誘導できます。
+`/paravi/` は YouTube の「あずぱら」プレイリストをスクレイピングして、サムネイル一覧カードを表示します。
+
+- 取り込み元は `https://www.youtube.com/playlist?list=<プレイリスト ID>` の HTML に含まれる `ytInitialData` です。プレイリスト ID は `src/lib/playlist.ts` の `PARAVI_PLAYLIST_ID` で定義しています。
+- YouTube が初期 HTML に含める範囲しか取得しないため、表示は**プレイリスト先頭の最大約 100 件**です。それ以降は取得しません。
+- YouTube ページの内部構造 (`ytInitialData`) に依存するため、HTML の変更で取得できなくなる可能性があります。
+- 取得結果はモジュールレベルの in-memory キャッシュに保持し、TTL (1 時間) 内のリクエストでは YouTube にアクセスしません。
+- 取得・パースに失敗した場合は、キャッシュがあれば (TTL が切れていても) 前回成功した一覧を表示します。キャッシュも無い場合は、プレイリストへの単一リンクカードのみを表示し、ページ全体は落としません。
+- 埋め込みを拒否する動画が多いため iframe プレイヤーは使わず、各カードは YouTube の watch ページへのリンクになっています。
 
 ### フォトページのファイル配置
 
@@ -57,7 +63,8 @@ Astro はファイルベースルーティングです。`src/pages/` に `.astr
 
 ## 追加した主なファイル
 
-- `src/pages/paravi/index.astro`: パラパラ動画のプレイリストリンクページ
+- `src/pages/paravi/index.astro`: パラパラ動画のサムネイル一覧ページ
+- `src/lib/playlist.ts`: 「あずぱら」プレイリストのスクレイプと in-memory キャッシュ
 
 ---
 

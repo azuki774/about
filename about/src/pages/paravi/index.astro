@@ -1,9 +1,19 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { fetchPlaylistVideos, getPlaylistPageUrl } from "../../lib/playlist";
 
-// 「あずぱら」プレイリスト (チャンネル: https://www.youtube.com/@azuki774)
-const PARAVI_PLAYLIST_ID = "PLbTE-3Uv4rJLHYjcdQJKseb6oHQHfRMme";
-const playlistUrl = `https://www.youtube.com/playlist?list=${PARAVI_PLAYLIST_ID}`;
+// 「あずぱら」プレイリスト (チャンネル: https://www.youtube.com/@azuki774) から
+// リクエスト時にスクレイプする。失敗時はプレイリストへのリンクカードにフォールバック。
+const videos = (await fetchPlaylistVideos()) ?? [];
+const playlistUrl = getPlaylistPageUrl();
+
+function getYoutubeWatchUrl(videoId: string): string {
+  return `https://www.youtube.com/watch?v=${videoId}`;
+}
+
+function getYoutubeThumbnailUrl(videoId: string): string {
+  return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+}
 ---
 
 <BaseLayout title="azuki.blue - パラパラ動画">
@@ -12,15 +22,40 @@ const playlistUrl = `https://www.youtube.com/playlist?list=${PARAVI_PLAYLIST_ID}
       <p class="eyebrow">ParaPara Archive</p>
       <h1>パラパラ動画</h1>
       <p class="lead">
-        Youtube で公開している「あずぱら」プレイリストは、下のリンクから視聴できます。細かいフリの違いはご容赦ください。
+        Youtube で公開している「あずぱら」の動画一覧です。カードから YouTube で視聴できます。細かいフリの違いはご容赦ください。
       </p>
     </section>
 
-    <section class="playlist-card" aria-label="あずぱら プレイリストへのリンク">
-      <a class="playlist-link" href={playlistUrl} target="_blank" rel="noopener noreferrer">
-        「あずぱら」プレイリストを YouTube で見る
-      </a>
-    </section>
+    {
+      videos.length === 0 ? (
+        <section class="playlist-card" aria-label="あずぱら プレイリストへのリンク">
+          <a class="playlist-link" href={playlistUrl} target="_blank" rel="noopener noreferrer">
+            「あずぱら」プレイリストを YouTube で見る
+          </a>
+        </section>
+      ) : (
+        <section class="video-grid" aria-label="あずぱらの動画一覧">
+          {videos.map((video) => (
+            <a
+              class="video-card"
+              href={getYoutubeWatchUrl(video.videoId)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                class="video-thumbnail"
+                src={getYoutubeThumbnailUrl(video.videoId)}
+                alt={`${video.title} のサムネイル`}
+                width="480"
+                height="360"
+                loading="lazy"
+              />
+              <h2 class="video-title">{video.title}</h2>
+            </a>
+          ))}
+        </section>
+      )
+    }
   </main>
 </BaseLayout>
 
@@ -81,6 +116,53 @@ const playlistUrl = `https://www.youtube.com/playlist?list=${PARAVI_PLAYLIST_ID}
   .playlist-link:hover {
     color: var(--color-pink);
     text-decoration: underline;
+  }
+
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .video-card {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    background-color: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 16px 36px rgba(131, 24, 67, 0.12);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .video-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 44px rgba(131, 24, 67, 0.18);
+  }
+
+  .video-thumbnail {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: linear-gradient(135deg, rgba(103, 232, 249, 0.16), rgba(236, 72, 153, 0.16));
+  }
+
+  .video-title {
+    margin: 0;
+    padding: 0.9rem 1rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .video-card:hover .video-title {
+    color: var(--color-pink);
   }
 
   @media (max-width: 720px) {
