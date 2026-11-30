@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
 // 「あずぱら」プレイリスト (チャンネル: https://www.youtube.com/@azuki774)
 const PARAVI_PLAYLIST_ID = "PLbTE-3Uv4rJLHYjcdQJKseb6oHQHfRMme";
-const playlistEmbedUrl = `https://www.youtube-nocookie.com/embed/videoseries?list=${PARAVI_PLAYLIST_ID}`;
+const playlistUrl = `https://www.youtube.com/playlist?list=${PARAVI_PLAYLIST_ID}`;
 ---
 
 <BaseLayout title="azuki.blue - パラパラ動画">
@@ -12,19 +12,14 @@ const playlistEmbedUrl = `https://www.youtube-nocookie.com/embed/videoseries?lis
       <p class="eyebrow">ParaPara Archive</p>
       <h1>パラパラ動画</h1>
       <p class="lead">
-        Youtube で公開している「あずぱら」プレイリストをまとめて視聴できます。細かいフリの違いはご容赦ください。
+        Youtube で公開している「あずぱら」プレイリストは、下のリンクから視聴できます。細かいフリの違いはご容赦ください。
       </p>
     </section>
 
-    <section class="playlist-embed" aria-label="あずぱら プレイリスト">
-      <iframe
-        src={playlistEmbedUrl}
-        title="あずぱら プレイリストの埋め込みプレイヤー"
-        loading="lazy"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen
-      ></iframe>
+    <section class="playlist-card" aria-label="あずぱら プレイリストへのリンク">
+      <a class="playlist-link" href={playlistUrl} target="_blank" rel="noopener noreferrer">
+        「あずぱら」プレイリストを YouTube で見る
+      </a>
     </section>
   </main>
 </BaseLayout>
@@ -68,23 +63,24 @@ const playlistEmbedUrl = `https://www.youtube-nocookie.com/embed/videoseries?lis
     color: var(--text-secondary);
   }
 
-  .playlist-embed {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
+  .playlist-card {
     border: 1px solid var(--border-color);
     border-radius: 16px;
-    background-color: #12030a;
+    background-color: rgba(255, 255, 255, 0.88);
     box-shadow: 0 16px 36px rgba(131, 24, 67, 0.12);
   }
 
-  .playlist-embed iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
+  .playlist-link {
+    display: block;
+    padding: 1.5rem;
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .playlist-link:hover {
+    color: var(--color-pink);
+    text-decoration: underline;
   }
 
   @media (max-width: 720px) {

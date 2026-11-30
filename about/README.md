@@ -18,8 +18,8 @@ bun run dev
 
 ### パラパラ動画ページの開発
 
-`/paravi/` は YouTube の「あずぱら」プレイリストを単一の埋め込みプレイヤーで表示します。
-プレイリスト ID は `src/pages/paravi/index.astro` の `PARAVI_PLAYLIST_ID` で定義しているので、差し替えれば別のプレイリストを表示できます。
+`/paravi/` は YouTube の「あずぱら」プレイリストへのリンクを表示します。
+プレイリスト ID は `src/pages/paravi/index.astro` の `PARAVI_PLAYLIST_ID` で定義しているので、差し替えれば別のプレイリストへ誘導できます。
 
 ### フォトページのファイル配置
 
@@ -57,7 +57,7 @@ Astro はファイルベースルーティングです。`src/pages/` に `.astr
 
 ## 追加した主なファイル
 
-- `src/pages/paravi/index.astro`: パラパラ動画のプレイリスト埋め込みページ
+- `src/pages/paravi/index.astro`: パラパラ動画のプレイリストリンクページ
 
 ---
 
