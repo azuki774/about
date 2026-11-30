@@ -18,25 +18,8 @@ bun run dev
 
 ### パラパラ動画ページの開発
 
-`/paravi/` は `microCMS` 互換 API から動画一覧を取得します。開発時は `MICROCMS_BASE_URL` が未設定なら
-`http://127.0.0.1:8080` を参照するため、同梱の mock サーバーだけで画面開発を進められます。
-
-```bash
-bun run mock:cms
-```
-
-別ターミナルで Astro を起動します。
-
-```bash
-bun run dev
-```
-
-本番の `microCMS` を使う場合は環境変数を設定してください。
-
-```bash
-export MICROCMS_BASE_URL="https://YOUR_SERVICE.microcms.io"
-export MICROCMS_API_KEY="YOUR_API_KEY"
-```
+`/paravi/` は YouTube の「あずぱら」プレイリストを単一の埋め込みプレイヤーで表示します。
+プレイリスト ID は `src/pages/paravi/index.astro` の `PARAVI_PLAYLIST_ID` で定義しているので、差し替えれば別のプレイリストを表示できます。
 
 ### フォトページのファイル配置
 
@@ -74,11 +57,7 @@ Astro はファイルベースルーティングです。`src/pages/` に `.astr
 
 ## 追加した主なファイル
 
-- `src/pages/paravi/index.astro`: パラパラ動画の一覧ページ
-- `src/lib/videos.ts`: microCMS / mock API の取得処理
-- `mock_microcms.py`: 開発用の 1 ファイル mock API
-- `docs/microcms/videos.schema.json`: repo 上の microCMS スキーママスター
-- `docs/microcms/README.md`: スキーマ更新の運用メモ
+- `src/pages/paravi/index.astro`: パラパラ動画のプレイリスト埋め込みページ
 
 ---
 
