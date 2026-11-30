@@ -6,7 +6,6 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "mock:cms": "python3 mock_microcms.py",
     "test": "bun test"
   },
   "dependencies": {
