@@ -1,4 +1,4 @@
-FROM oven/bun:1.3.10-alpine AS build
+FROM oven/bun:1.3.14-alpine AS build
 
 WORKDIR /app
 
@@ -8,16 +8,18 @@ RUN bun install --frozen-lockfile
 COPY about/ .
 RUN bun run build
 
-FROM oven/bun:1.3.10-alpine AS prod-deps
+FROM oven/bun:1.3.14-alpine AS prod-deps
 
 WORKDIR /app
 
 COPY about/package.json about/bun.lock ./
 RUN bun install --frozen-lockfile --production
 
-FROM oven/bun:1.3.10-alpine AS runtime
+FROM oven/bun:1.3.14-alpine AS runtime
 
 WORKDIR /app
+
+RUN apk --no-cache upgrade
 
 COPY --from=prod-deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
