@@ -1,0 +1,27 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  // Pin GitHub Actions to immutable commit SHAs.
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "timezone": "Asia/Tokyo",
+  // Weekly window: Friday 20:00-20:59 JST.
+  "schedule": ["* 20 * * 5"],
+  // Avoid hourly throttling within the single weekly 1-hour window.
+  "prConcurrentLimit": 7,
+  "prHourlyLimit": 0,
+  // Security alerts bypass the weekly schedule and concurrency cap.
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "schedule": [],
+    "prCreation": "immediate"
+  },
+  "packageRules": [
+    {
+      // Automerge only GitHub Actions action/workflow minor/patch/pin/digest updates.
+      // Majors, npm, Docker and nix updates stay manual.
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action", "workflow"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "automerge": true
+    }
+  ]
+}
