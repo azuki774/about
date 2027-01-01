@@ -13,15 +13,5 @@
     "enabled": true,
     "schedule": [],
     "prCreation": "immediate"
-  },
-  "packageRules": [
-    {
-      // Automerge only GitHub Actions action/workflow minor/patch/pin/digest updates.
-      // Majors, npm, Docker and nix updates stay manual.
-      "matchManagers": ["github-actions"],
-      "matchDepTypes": ["action", "workflow"],
-      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
-      "automerge": true
-    }
-  ]
+  }
 }
